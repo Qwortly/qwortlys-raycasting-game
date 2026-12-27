@@ -47,41 +47,58 @@ CMakeFiles/QRG.dir/main.cpp.o: /home/sergey/Projects/RQRE/main.cpp \
   /usr/include/bits/waitflags.h \
   /usr/include/bits/waitstatus.h \
   /usr/include/bits/wordsize.h \
+  /usr/include/c++/16/algorithm \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
+  /usr/include/c++/16/bits/algorithmfwd.h \
   /usr/include/c++/16/bits/concept_check.h \
   /usr/include/c++/16/bits/cpp_type_traits.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
+  /usr/include/c++/16/bits/invoke.h \
   /usr/include/c++/16/bits/iterator_concepts.h \
+  /usr/include/c++/16/bits/max_size_type.h \
   /usr/include/c++/16/bits/move.h \
   /usr/include/c++/16/bits/new_except.h \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
+  /usr/include/c++/16/bits/ranges_algo.h \
+  /usr/include/c++/16/bits/ranges_algobase.h \
+  /usr/include/c++/16/bits/ranges_base.h \
   /usr/include/c++/16/bits/ranges_cmp.h \
+  /usr/include/c++/16/bits/ranges_util.h \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/specfun.h \
   /usr/include/c++/16/bits/std_abs.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
+  /usr/include/c++/16/bits/stl_algo.h \
   /usr/include/c++/16/bits/stl_algobase.h \
   /usr/include/c++/16/bits/stl_construct.h \
   /usr/include/c++/16/bits/stl_function.h \
+  /usr/include/c++/16/bits/stl_heap.h \
   /usr/include/c++/16/bits/stl_iterator.h \
   /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/16/bits/stl_iterator_base_types.h \
   /usr/include/c++/16/bits/stl_pair.h \
+  /usr/include/c++/16/bits/stl_tempbuf.h \
+  /usr/include/c++/16/bits/uniform_int_dist.h \
   /usr/include/c++/16/bits/utility.h \
   /usr/include/c++/16/bits/version.h \
   /usr/include/c++/16/cmath \
   /usr/include/c++/16/compare \
   /usr/include/c++/16/concepts \
+  /usr/include/c++/16/cstdlib \
   /usr/include/c++/16/debug/assertions.h \
   /usr/include/c++/16/debug/debug.h \
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/initializer_list \
   /usr/include/c++/16/limits \
   /usr/include/c++/16/new \
+  /usr/include/c++/16/numbers \
+  /usr/include/c++/16/pstl/execution_defs.h \
+  /usr/include/c++/16/pstl/glue_algorithm_defs.h \
   /usr/include/c++/16/pstl/pstl_config.h \
   /usr/include/c++/16/tr1/bessel_function.tcc \
   /usr/include/c++/16/tr1/beta_function.tcc \
@@ -164,9 +181,23 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/lib/libXdmcp.so.6:
 
-/usr/include/bits/fp-fast.h:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o:
+
+/usr/lib/libm.so:
 
 /usr/lib/libc.so:
+
+/usr/lib/crtn.o:
 
 /usr/include/c++/16/bits/move.h:
 
@@ -175,6 +206,10 @@ CMakeFiles/QRG.dir/main.cpp.o:
 /usr/lib/libXau.so.6:
 
 /usr/include/bits/uintn-identity.h:
+
+/usr/lib/crti.o:
+
+/usr/include/bits/typesizes.h:
 
 /usr/include/c++/16/backward/binders.h:
 
@@ -196,23 +231,31 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/c++/16/bits/stl_pair.h:
 
-/usr/include/bits/types/locale_t.h:
-
 /usr/include/bits/types/clockid_t.h:
 
 /usr/include/bits/atomic_wide_counter.h:
 
+/usr/include/c++/16/bits/ranges_algobase.h:
+
 /usr/include/bits/types.h:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
+
+/usr/include/c++/16/bits/new_except.h:
 
 /usr/include/c++/16/bits/version.h:
 
 /usr/include/bits/endian.h:
+
+/usr/include/c++/16/bits/uniform_int_dist.h:
 
 /usr/include/c++/16/bit:
 
 /usr/include/bits/timesize.h:
 
 /usr/include/bits/waitstatus.h:
+
+/usr/include/bits/fp-fast.h:
 
 /usr/include/bits/types/__locale_t.h:
 
@@ -238,6 +281,10 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/c++/16/tr1/special_function_util.h:
 
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h:
+
+/usr/include/bits/libc-header-start.h:
+
 /usr/include/bits/iscanonical.h:
 
 /usr/include/math.h:
@@ -245,6 +292,12 @@ CMakeFiles/QRG.dir/main.cpp.o:
 /usr/include/bits/mathcalls-macros.h:
 
 /usr/include/bits/floatn-common.h:
+
+/usr/lib/libgcc_s.so.1:
+
+/usr/include/c++/16/bits/predefined_ops.h:
+
+/usr/include/c++/16/bits/max_size_type.h:
 
 /usr/include/bits/types/sigset_t.h:
 
@@ -254,23 +307,21 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/bits/libm-simd-decl-stubs.h:
 
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o:
+/usr/include/c++/16/pstl/glue_algorithm_defs.h:
 
 /home/sergey/Projects/RQRE/main.cpp:
 
 /usr/include/c++/16/bits/stl_iterator.h:
 
+/usr/include/c++/16/numbers:
+
 /usr/include/bits/fp-logb.h:
+
+/usr/include/c++/16/bits/stl_algo.h:
 
 /usr/include/bits/long-double.h:
 
-/usr/include/bits/mathcalls-narrow.h:
-
-/usr/include/bits/math-vector.h:
-
-/usr/include/c++/16/bits/cpp_type_traits.h:
-
-/usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h:
+/usr/include/c++/16/bits/invoke.h:
 
 /usr/include/c++/16/bits/exception.h:
 
@@ -282,23 +333,47 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/stdc-predef.h:
 
+/usr/include/bits/mathcalls-narrow.h:
+
+/usr/include/bits/math-vector.h:
+
+/usr/include/sys/select.h:
+
+/usr/include/c++/16/bits/cpp_type_traits.h:
+
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h:
+
 /usr/include/bits/struct_mutex.h:
 
 /usr/include/bits/stdint-intn.h:
 
 /usr/include/c++/16/tr1/ell_integral.tcc:
 
-/usr/include/bits/mathcalls-helper-functions.h:
-
-/usr/include/c++/16/bits/ptr_traits.h:
+/usr/include/c++/16/algorithm:
 
 /usr/include/bits/thread-shared-types.h:
 
 /usr/include/c++/16/new:
 
-/usr/include/c++/16/bits/specfun.h:
+/usr/include/bits/mathcalls-helper-functions.h:
 
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o:
+/usr/include/c++/16/bits/ptr_traits.h:
+
+/usr/include/c++/16/bits/ranges_algo.h:
+
+/usr/include/c++/16/bits/ranges_base.h:
+
+/usr/include/bits/types/clock_t.h:
+
+/usr/include/bits/mathcalls.h:
+
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/cpu_defines.h:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h:
+
+/usr/include/c++/16/bits/ranges_cmp.h:
+
+/usr/include/c++/16/bits/specfun.h:
 
 /usr/include/c++/16/bits/stdexcept_throw.h:
 
@@ -316,13 +391,21 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/c++/16/concepts:
 
+/usr/lib/ld-linux-x86-64.so.2:
+
+/usr/include/c++/16/bits/stl_heap.h:
+
+/usr/include/c++/16/bits/algorithmfwd.h:
+
 /usr/include/c++/16/bits/stl_iterator_base_funcs.h:
 
 /usr/include/c++/16/bits/stl_iterator_base_types.h:
 
 /usr/include/c++/16/tr1/modified_bessel_func.tcc:
 
-/usr/include/c++/16/bits/utility.h:
+/usr/include/bits/types/locale_t.h:
+
+/usr/include/c++/16/bits/stl_tempbuf.h:
 
 /usr/include/c++/16/compare:
 
@@ -330,19 +413,29 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/c++/16/limits:
 
+/usr/include/c++/16/bits/utility.h:
+
+/usr/include/c++/16/cstdlib:
+
 /usr/include/c++/16/debug/debug.h:
+
+/usr/lib/libX11.so.6:
+
+/usr/include/c++/16/ext/numeric_traits.h:
+
+/usr/include/raylib.h:
 
 /usr/lib/libc.so.6:
 
 /usr/include/c++/16/ext/type_traits.h:
 
-/usr/include/raylib.h:
+/usr/include/c++/16/initializer_list:
+
+/usr/include/sys/cdefs.h:
+
+/usr/include/c++/16/pstl/execution_defs.h:
 
 /usr/include/c++/16/pstl/pstl_config.h:
-
-/usr/include/bits/libc-header-start.h:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h:
 
 /usr/include/c++/16/tr1/bessel_function.tcc:
 
@@ -364,17 +457,11 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/c++/16/type_traits:
 
-/usr/include/bits/types/timer_t.h:
-
 /usr/lib/Scrt1.o:
 
+/usr/include/bits/types/timer_t.h:
+
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h:
-
-/usr/include/bits/types/clock_t.h:
-
-/usr/include/bits/mathcalls.h:
-
-/usr/include/c++/16/x86_64-pc-linux-gnu/bits/cpu_defines.h:
 
 /usr/include/bits/endianness.h:
 
@@ -382,44 +469,8 @@ CMakeFiles/QRG.dir/main.cpp.o:
 
 /usr/include/gnu/stubs-64.h:
 
+/usr/include/c++/16/bits/ranges_util.h:
+
 /usr/include/stdlib.h:
 
-/usr/include/sys/cdefs.h:
-
-/usr/include/sys/select.h:
-
 /usr/include/sys/types.h:
-
-/usr/include/c++/16/bits/ranges_cmp.h:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h:
-
-/usr/include/bits/typesizes.h:
-
-/usr/lib/crti.o:
-
-/usr/lib/crtn.o:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so:
-
-/usr/include/c++/16/bits/predefined_ops.h:
-
-/usr/lib/libgcc_s.so.1:
-
-/usr/lib/libm.so:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so:
-
-/usr/include/c++/16/bits/new_except.h:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so:
-
-/usr/lib/ld-linux-x86-64.so.2:
-
-/usr/include/c++/16/ext/numeric_traits.h:
-
-/usr/lib/libX11.so.6:
