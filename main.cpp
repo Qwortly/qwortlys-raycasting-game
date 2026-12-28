@@ -1,5 +1,6 @@
 #include <cmath>
 #include <algorithm>
+#include <string>
 #include <raylib.h>
 
 #define MAP_W 20
@@ -9,14 +10,20 @@ float lerp(float a, float b, float t) {
     return a + t * (b - a);
 }
 
+struct Player { float x, y; };
+
 int main() {
     InitWindow(1024, 800, "Qwortly's raycasting game");
     ToggleFullscreen();
     DisableCursor();
 
-    float speed = 2.5f, sensitivity = 70.0f;
+    Image dox = LoadImage("dox.png");
+    if(dox.format != PIXELFORMAT_UNCOMPRESSED_R8G8B8A8)
+        ImageFormat(&dox, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
 
-    float zBuffer[GetScreenWidth()];
+    Texture2D doxt = LoadTextureFromImage(dox);
+
+    float speed = 2.5f, sensitivity = 150.0f;
 
     int map[MAP_W][MAP_H] = {
         {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 2, 2, 2, 1},
@@ -65,6 +72,22 @@ int main() {
     float scroll;
 
     Color color;
+    Player sPlr { 4.5f, 6.5f };
+
+    //relative to player 1 position from player 2
+    float rpx, rpy;
+
+    //distance to player 2
+    float dtp;
+
+    float invDet;
+    float transformX, transformY;
+
+    int screenX;
+
+    float zBuffer[GetScreenWidth()];
+
+    float sunSize = 100;
 
     while(!WindowShouldClose()) {
         ClearBackground(SKYBLUE);
@@ -101,8 +124,18 @@ int main() {
             targetFov -= 20;
         }
 
+        rpx = sPlr.x - ppx;
+        rpy = sPlr.y - ppy;
+
+        dtp = std::sqrt(rpx * rpx + rpy * rpy);
+        float size = dtp > 0 ? 1 / dtp : 1;
+
         targetAngle += GetMouseDelta().x * sensitivity * GetFrameTime();
         targetAngleX += GetMouseDelta().y * sensitivity * GetFrameTime();
+
+        if(targetAngle < 360) { targetAngle += 360; angle += 360; }
+        if(targetAngle > 360) { targetAngle -= 360; angle -= 360; }
+        targetAngleX = std::clamp(targetAngleX, -120.0f, 90.0f);
 
         scroll = GetMouseWheelMove();
 
@@ -119,6 +152,12 @@ int main() {
         angleX = lerp(angleX, targetAngleX, t);
 
         DrawRectangle(0, (float)GetScreenHeight() / 2 - angleX * 10, GetScreenWidth(), GetScreenHeight() + angleX * 10, DARKGREEN);
+        invDet = 1.0f / (planeX * dirY - dirX * planeY);
+        transformX = invDet * (dirY * rpx - dirX * rpy);
+        transformY = invDet * (-planeY * rpx + planeX * rpy);
+
+        DrawCircle(GetScreenWidth() / 2.0f - angle * 10, (GetScreenHeight() / 2.0f - 1200.0f) - angleX * 10.0f, sunSize, YELLOW);
+        DrawCircle(GetScreenWidth() / 2.0f - (angle - 360) * 10, (GetScreenHeight() / 2.0f - 1200.0f) - angleX * 10.0f, sunSize, YELLOW);
 
         for(int x = 0; x < GetScreenWidth(); ++x) {
             hit = 0;
@@ -157,10 +196,7 @@ int main() {
 
             drawStart = -lineHeight / 2 + GetScreenHeight() / 2;
             if(hit == 6) drawStart = -lineHeight + GetScreenHeight() / 2;
-            if(drawStart < 0) drawStart = 0;
-
             drawEnd = lineHeight / 2 + GetScreenHeight() / 2;
-            if(drawEnd >= GetScreenHeight()) drawEnd = GetScreenHeight() - 1;
 
             switch(map[mapX][mapY]) {
                 case 1: color = { 0, 200, 0, 255 }; break;
@@ -172,10 +208,23 @@ int main() {
             }
 
             if(side == 1) { color.r /= 1.5; color.g /= 1.5; color.b /= 1.5; }
-            drawStart -= angleX * 10;
-            drawEnd -= angleX * 10;
+            drawStart -= angleX * 10 - fovScale;
+            drawEnd -= angleX * 10 - fovScale;
             DrawRectangle(x, drawStart, 1, drawEnd - drawStart, color);
         }
+
+        if(transformY > 0) {
+            screenX = (int)(GetScreenWidth() / 2.0f * (1.0f + transformX / transformY));
+            float scale = (GetScreenHeight() / transformY) / doxt.height / fovScale;
+
+            DrawTextureEx(doxt, (Vector2){ (float)screenX - doxt.width * scale / 2.0f, (float)GetScreenHeight() / 2.0f - doxt.height * scale / 2.0f - angleX * 10.0f }, 0, scale, SKYBLUE);
+        }
+
+        sunSize = 100 / (fovScale * 3);
+        sunSize = std::clamp(sunSize, 60.0f, 400.0f);
+
+        DrawText(std::to_string(angle).c_str(), 15, 15, 24, GRAY);
+        DrawFPS(15, 45);
         EndDrawing();
     }
 
