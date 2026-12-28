@@ -1,14 +1,13 @@
 #include <cmath>
 #include <algorithm>
 #include <string>
+#include <sys/socket.h>
 #include <raylib.h>
 
 #define MAP_W 20
 #define MAP_H 20
 
-float lerp(float a, float b, float t) {
-    return a + t * (b - a);
-}
+float lerp(float a, float b, float t) { return a + t * (b - a); }
 
 struct Player { float x, y; };
 
@@ -22,6 +21,8 @@ int main() {
         ImageFormat(&dox, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
 
     Texture2D doxt = LoadTextureFromImage(dox);
+    doxt.width /= 2.f;
+    doxt.height /= 2.f;
 
     float speed = 2.5f, sensitivity = 150.0f;
 
@@ -124,6 +125,8 @@ int main() {
             targetFov -= 20;
         }
 
+        if(IsKeyDown(KEY_UP)) sPlr.x += 2.5f * GetFrameTime();
+
         rpx = sPlr.x - ppx;
         rpy = sPlr.y - ppy;
 
@@ -208,8 +211,11 @@ int main() {
             }
 
             if(side == 1) { color.r /= 1.5; color.g /= 1.5; color.b /= 1.5; }
-            drawStart -= angleX * 10 - fovScale;
-            drawEnd -= angleX * 10 - fovScale;
+            zBuffer[x] = dist;
+
+            drawStart -= angleX * 10;
+            drawEnd -= angleX * 10;
+
             DrawRectangle(x, drawStart, 1, drawEnd - drawStart, color);
         }
 
@@ -217,7 +223,19 @@ int main() {
             screenX = (int)(GetScreenWidth() / 2.0f * (1.0f + transformX / transformY));
             float scale = (GetScreenHeight() / transformY) / doxt.height / fovScale;
 
-            DrawTextureEx(doxt, (Vector2){ (float)screenX - doxt.width * scale / 2.0f, (float)GetScreenHeight() / 2.0f - doxt.height * scale / 2.0f - angleX * 10.0f }, 0, scale, SKYBLUE);
+            float swidth = (float)doxt.width;
+            float sheight = (float)doxt.height;
+
+            int sdrawStartX = (float)screenX - doxt.width * scale / 2.0f;
+            int sdrawEndX = (float)screenX + doxt.width * scale / 2.0f;
+            int sdrawStartY = (float)GetScreenHeight() / 2.0f - doxt.height * scale / 2.0f - angleX * 10.0f;
+
+            for(int s = sdrawStartX; s < sdrawEndX; ++s) {
+                if(s >= 0 && s < GetScreenWidth() && transformY < zBuffer[s]) {
+                    int texX = (int)((s - sdrawStartX) / scale);
+                    DrawTexturePro(doxt, { (float)texX, 0, 1, (float)doxt.height }, { (float)s, (float)sdrawStartY, 1, (float)doxt.height * scale }, { 0, 0 }, 0, SKYBLUE);
+                }
+            }
         }
 
         sunSize = 100 / (fovScale * 3);
