@@ -1144,3 +1144,243 @@ events:
         - "/usr/pkg"
         - "/opt"
 ...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:6 (find_package)"
+    name: "enet"
+    configs:
+      -
+        filename: "enet.cps"
+        kind: "cps"
+      -
+        filename: "enetConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "enet-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "enet"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/sergey/Projects/RQRE/build/CMakeFiles/pkgRedirects/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/sergey/Projects/RQRE/build/CMakeFiles/pkgRedirects/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/sergey/Projects/RQRE/build/CMakeFiles/pkgRedirects/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/sergey/Projects/RQRE/build/CMakeFiles/pkgRedirects/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/sergey/.local/share/flatpak/exports/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/sergey/.local/share/flatpak/exports/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/sergey/.local/share/flatpak/exports/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/sergey/.local/share/flatpak/exports/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/var/lib/flatpak/exports/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/var/lib/flatpak/exports/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/var/lib/flatpak/exports/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/var/lib/flatpak/exports/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/rocm/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/rocm/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/rocm/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/rocm/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/enetConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/enet-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/lib/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/share/cps/enet.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/home/sergey/.local/share/flatpak/exports/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/opt/rocm/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...

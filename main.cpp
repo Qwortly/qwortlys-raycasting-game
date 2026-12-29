@@ -1,27 +1,75 @@
-#define RAYGUI_IMPLEMENTATION
+#include <cstring>
 #include <cmath>
 #include <algorithm>
 #include <string>
-#include <unistd.h>
-#include "raygui.h"
 #include <raylib.h>
 #include <enet/enet.h>
 
 #define MAP_W 20
 #define MAP_H 20
 
+//Multiplayer settings
 #define PORT 8080
-#define MAX_CLIENTS 2
+#define IS_HOST 0
+#define IP "127.0.0.1"
+//====================
 
 float lerp(float a, float b, float t) { return a + t * (b - a); }
 
 struct Player { float x, y; };
-struct PlayerData { float x, y; Color color; };
+typedef struct { float x, y; Color color; } PlayerData;
+
+ENetHost* net_host = NULL;
+ENetPeer* net_peer = NULL;
+PlayerData sPlayer = { 0 };
+bool connected = false;
+char ip[64] = "127.0.0.1";
+bool n_edit_ip = false;
+
+void nInit() {
+    enet_initialize();
+    if(IS_HOST) {
+        ENetAddress addr = { ENET_HOST_ANY, PORT };
+        net_host = enet_host_create(&addr, 1, 2, 0, 0);
+    } else {
+        net_host = enet_host_create(NULL, 1, 1, 2, 0);
+        ENetAddress addr;
+        enet_address_set_host(&addr, IP);
+        addr.port = PORT;
+        net_peer = enet_host_connect(net_host, &addr, 2, 0);
+    }
+}
+
+void nUpdate(float fppx, float fppy, Color fpc) {
+    if(!net_host) return;
+    ENetEvent e;
+    while(enet_host_service(net_host, &e, 0) > 0) {
+        if(e.type == ENET_EVENT_TYPE_CONNECT) {
+            net_peer = e.peer;
+            connected = true;
+        } else if(e.type == ENET_EVENT_TYPE_RECEIVE) {
+            if(e.packet->dataLength == sizeof(PlayerData)) {
+                memcpy(&sPlayer, e.packet->data, e.packet->dataLength);
+                connected= true;
+            }
+            enet_packet_destroy(e.packet);
+        } else if(e.type == ENET_EVENT_TYPE_DISCONNECT) {
+            connected = false;
+            net_peer = NULL;
+        }
+    }
+    if(net_peer) {
+        PlayerData fp = { fppx, fppy, fpc };
+        enet_peer_send(net_peer, 0, enet_packet_create(&fp, sizeof(fp), ENET_PACKET_FLAG_UNSEQUENCED));
+    }
+}
 
 int main() {
     InitWindow(1024, 800, "Qwortly's raycasting game");
     ToggleFullscreen();
     DisableCursor();
+
+    nInit();
 
     Image dox = LoadImage("dox.png");
     if(dox.format != PIXELFORMAT_UNCOMPRESSED_R8G8B8A8)
@@ -82,6 +130,8 @@ int main() {
     Color color;
     Player sPlr { 4.5f, 6.5f };
 
+    Color pColor = { 0, 0, 255, 255 };
+
     //relative to player 1 position from player 2
     float rpx, rpy;
 
@@ -132,7 +182,9 @@ int main() {
             targetFov -= 20;
         }
 
-        if(IsKeyDown(KEY_UP)) sPlr.x += 2.5f * GetFrameTime();
+        nUpdate(ppx, ppy, pColor);
+        sPlr.x = sPlayer.x;
+        sPlr.y = sPlayer.y;
 
         rpx = sPlr.x - ppx;
         rpy = sPlr.y - ppy;
@@ -240,7 +292,7 @@ int main() {
             for(int s = sdrawStartX; s < sdrawEndX; ++s) {
                 if(s >= 0 && s < GetScreenWidth() && transformY < zBuffer[s]) {
                     int texX = (int)((s - sdrawStartX) / scale);
-                    DrawTexturePro(doxt, { (float)texX, 0, 1, (float)doxt.height }, { (float)s, (float)sdrawStartY, 1, (float)doxt.height * scale }, { 0, 0 }, 0, SKYBLUE);
+                    DrawTexturePro(doxt, { (float)texX, 0, 1, (float)doxt.height }, { (float)s, (float)sdrawStartY, 1, (float)doxt.height * scale }, { 0, 0 }, 0, sPlayer.color);
                 }
             }
         }
@@ -253,5 +305,9 @@ int main() {
         EndDrawing();
     }
 
+    if(net_host) {
+        enet_host_destroy(net_host);
+        enet_deinitialize();
+    }
     return 0;
 }

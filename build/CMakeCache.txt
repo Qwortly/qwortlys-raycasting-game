@@ -204,6 +204,9 @@ QRG_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 QRG_SOURCE_DIR:STATIC=/home/sergey/Projects/RQRE
 
+//The directory containing a CMake configuration file for enet.
+enet_DIR:PATH=enet_DIR-NOTFOUND
+
 //The directory containing a CMake configuration file for raylib.
 raylib_DIR:PATH=/usr/lib/cmake/raylib
 

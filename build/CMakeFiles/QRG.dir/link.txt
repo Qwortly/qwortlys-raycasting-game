@@ -1,1 +1,1 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/QRG.dir/link.d CMakeFiles/QRG.dir/main.cpp.o -o QRG  /usr/lib/libraylib.so.6.2.0 -lm
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/QRG.dir/link.d CMakeFiles/QRG.dir/main.cpp.o -o QRG  /usr/lib/libraylib.so.6.2.0 -lenet -lm
