@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/sergey/Projects/RQRE/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
