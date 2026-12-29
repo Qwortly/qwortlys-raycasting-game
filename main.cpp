@@ -1,15 +1,22 @@
+#define RAYGUI_IMPLEMENTATION
 #include <cmath>
 #include <algorithm>
 #include <string>
-#include <sys/socket.h>
+#include <unistd.h>
+#include "raygui.h"
 #include <raylib.h>
+#include <enet/enet.h>
 
 #define MAP_W 20
 #define MAP_H 20
 
+#define PORT 8080
+#define MAX_CLIENTS 2
+
 float lerp(float a, float b, float t) { return a + t * (b - a); }
 
 struct Player { float x, y; };
+struct PlayerData { float x, y; Color color; };
 
 int main() {
     InitWindow(1024, 800, "Qwortly's raycasting game");
